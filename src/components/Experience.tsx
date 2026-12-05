@@ -14,7 +14,7 @@ const experiences = [
       'Developed a Power Apps Timesheet Management System integrated with SharePoint for efficient timesheet submission and validation.',
       'Designed interactive Power BI dashboards to visualize business data and support data-driven decision-making.',
     ],
-    gradient: 'linear-gradient(135deg, rgba(34, 211, 238, 0.12) 0%, rgba(14, 165, 233, 0.06) 100%)',
+    gradient: 'linear-gradient(135deg, rgba(29, 78, 216, 0.04) 0%, rgba(17, 19, 24, 0.02) 100%)',
   },
 ]
 

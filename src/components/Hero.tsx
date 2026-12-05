@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
-import { Sparkles, ArrowRight, FileText, Code2, Cpu, Train, Search, Radio, Compass, ShieldCheck } from 'lucide-react'
-import ThreeScene from './3d/ThreeScene'
+import { ArrowRight, FileText, Search, Mail } from 'lucide-react'
 import SocialLinks from './SocialLinks'
+import Project3DCard from './3d/Project3DCard'
 
 interface HeroProps {
   onOpenResume: () => void
@@ -12,25 +12,24 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05,
+      staggerChildren: 0.08,
+      delayChildren: 0.04,
     },
   },
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
   },
 }
 
 export default function Hero({ onOpenResume }: HeroProps) {
   return (
     <section className="hero" id="hero">
-      <div className="hero-grid-overlay" />
       <div className="hero-container">
         <motion.div
           className="hero-grid"
@@ -38,151 +37,87 @@ export default function Hero({ onOpenResume }: HeroProps) {
           initial="hidden"
           animate="visible"
         >
-          {/* Left Column - Locomotive Pilot Control Center */}
+          {/* Left Column - Editorial Intro */}
           <div className="hero-text-col">
-            {/* Live Railway Signal Box */}
-            <motion.div variants={itemVariants} className="railway-signal-box">
-              <div className="signal-aspect green">
-                <span className="aspect-light green-glow" />
-                <span>SIGNAL ASPECT: PROCEED / CLEAR</span>
-              </div>
-              <div className="signal-divider" />
-              <div className="telemetry-chip">
-                <Radio size={13} className="telemetry-icon" />
-                <span>TRACK 01 • PRANAVESH EXPRESS</span>
-              </div>
+            <motion.div variants={itemVariants} className="hero-status-line">
+              <span className="hero-status-dot" />
+              <span>VIT Chennai · ECE 2027 · Full-Stack &amp; AI Systems</span>
             </motion.div>
 
             <motion.h1 variants={itemVariants} className="hero-name">
-              Hello, I'm <span className="hero-name-highlight">Pranavesh N</span>
+              Pranavesh N
             </motion.h1>
 
             <motion.p variants={itemVariants} className="hero-tagline">
-              <Train size={16} style={{ color: '#22d3ee', display: 'inline', marginRight: '6px' }} />
-              Final Year ECE Student • FULL-STACK & PWA ARCHITECT
+              Building practical web products, transit routing engines, and open-source n8n tooling.
             </motion.p>
 
             <motion.p variants={itemVariants} className="hero-description">
-              Driven by a deep passion for learning new things and problem solving. I build high-performance web applications, transit routing engines, and Chrome extensions to solve real-world challenges.
+              Final-year Electronics and Communication Engineering student shipping end-to-end financial calculators, browser extensions, and AI workflow packages used in production.
             </motion.p>
 
-            {/* Google Search AI Recognition Pill */}
             <motion.div variants={itemVariants} className="hero-ai-badge">
-              <Search size={15} style={{ color: '#22d3ee', flexShrink: 0 }} />
+              <Search size={15} style={{ color: 'var(--accent)', flexShrink: 0 }} />
               <span>
-                Recognized on <strong>Google Search AI Overview</strong> for my works:{' '}
-                <strong style={{ color: '#10b981' }}>ValarchiX</strong>,{' '}
-                <strong style={{ color: '#a855f7' }}>Marakadhey</strong> &{' '}
-                <strong style={{ color: '#ea580c' }}>Sikkanam</strong>
+                Recognized on <strong>Google Search AI Overview</strong> for{' '}
+                <strong>ValarchiX</strong>, <strong>Marakadhey</strong>, <strong>Sikkanam</strong> & <strong>PanamDekho</strong>
               </span>
             </motion.div>
 
-            <motion.p variants={itemVariants} className="hero-description-sub">
-              Express Creator of <span className="highlight">Panam Dekho</span>,{' '}
-              <span className="highlight">ValarchiX</span>,{' '}
-              <span className="highlight">Marakadhey Extension</span> &{' '}
-              <span className="highlight">Sikkanam</span>
-            </motion.p>
-
-            {/* Locomotive Telemetry Dashboard */}
             <motion.div variants={itemVariants} className="hero-stats-grid">
               <div className="hero-stat-card">
-                <div className="stat-header-row">
-                  <Compass size={14} style={{ color: '#22d3ee' }} />
-                  <span className="hero-stat-number">4</span>
-                </div>
-                <span className="hero-stat-label">Live Express Products</span>
+                <span className="hero-stat-number">4</span>
+                <span className="hero-stat-label">Live Products Shipped</span>
               </div>
-
               <div className="hero-stat-card">
-                <div className="stat-header-row">
-                  <Train size={14} style={{ color: '#f59e0b' }} />
-                  <span className="hero-stat-number">2027</span>
-                </div>
-                <span className="hero-stat-label">VIT Chennai Graduation</span>
+                <span className="hero-stat-number">2</span>
+                <span className="hero-stat-label">Published npm Packages</span>
               </div>
-
               <div className="hero-stat-card">
-                <div className="stat-header-row">
-                  <ShieldCheck size={14} style={{ color: '#10b981' }} />
-                  <span className="hero-stat-number">ECE</span>
-                </div>
-                <span className="hero-stat-label">Systems & Signals Eng.</span>
+                <span className="hero-stat-number">2027</span>
+                <span className="hero-stat-label">B.Tech ECE, VIT Chennai</span>
               </div>
             </motion.div>
 
-            {/* Action Dispatch Buttons */}
             <motion.div variants={itemVariants} className="hero-cta-group">
-              <a href="#contact" className="btn btn-primary btn-lg btn-glowing" id="hero-contact-btn">
-                <Sparkles size={18} />
-                <span>Dispatch / Station Contact</span>
+              <a href="#projects" className="btn btn-primary" id="hero-projects-btn">
+                <span>Explore Products</span>
+                <ArrowRight size={15} />
               </a>
-              <a href="#projects" className="btn btn-secondary btn-lg" id="hero-projects-btn">
-                <Train size={16} />
-                <span>Inspect Platforms (Coaches)</span>
-                <ArrowRight size={16} />
-              </a>
-              <button onClick={onOpenResume} className="btn btn-tertiary btn-lg" id="hero-resume-btn">
-                <FileText size={16} />
-                <span>Download Ticket / Resume</span>
+              <button onClick={onOpenResume} className="btn btn-secondary" id="hero-resume-btn">
+                <FileText size={15} />
+                <span>View Resume</span>
               </button>
+              <a href="#contact" className="btn btn-secondary" id="hero-contact-btn">
+                <Mail size={15} />
+                <span>Get in Touch</span>
+              </a>
             </motion.div>
 
-            {/* Social Links Dock */}
-            <motion.div variants={itemVariants} style={{ marginTop: '28px', width: '100%' }}>
+            <motion.div variants={itemVariants} style={{ marginTop: '24px', width: '100%' }}>
               <SocialLinks />
             </motion.div>
           </div>
 
-          {/* Right Column - 3D Locomotive Engine Canvas & Pilot Photo Frame */}
+          {/* Right Column - 3D Interactive Portrait */}
           <motion.div variants={itemVariants} className="hero-visual-col">
-            <div className="hero-avatar-wrapper">
-              <div className="hero-avatar-glow" />
-              <div className="hero-avatar-ring" />
-
-              {/* Three.js 3D Locomotive Transit Core */}
-              <div className="hero-three-wrapper">
-                <ThreeScene />
-              </div>
-
-              {/* Floating Badges */}
-              <motion.div
-                className="hero-float-badge badge-top-right"
-                animate={{ y: [-6, 6, -6] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <Code2 size={16} className="badge-icon-cyan" />
-                <span>Full-Stack PWAs</span>
-              </motion.div>
-
-              <motion.div
-                className="hero-float-badge badge-bottom-left"
-                animate={{ y: [6, -6, 6] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <Cpu size={16} className="badge-icon-purple" />
-                <span>ECE @ VIT Chennai</span>
-              </motion.div>
-
-              <motion.div
-                className="hero-float-badge badge-bottom-right"
-                animate={{ y: [-5, 5, -5] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <Train size={16} className="badge-icon-amber" />
-                <span>IRCTC & Transit Tech</span>
-              </motion.div>
-
-              {/* Photo Frame Container */}
-              <div className="hero-avatar-frame">
-                <img
-                  src="/pranavesh-photo.jpg"
-                  alt="Pranavesh N presenting at VIT Chennai"
-                  className="hero-avatar-img"
-                  loading="eager"
-                />
-                <div className="hero-avatar-overlay" />
-              </div>
+            <div className="hero-3d-stage">
+              <Project3DCard accentColor="#1D4ED8" intensity={6.5}>
+                <figure className="hero-portrait-card">
+                  <div className="hero-avatar-frame">
+                    <img
+                      src="/pranavesh-photo.jpg"
+                      alt="Pranavesh N presenting at VIT Chennai"
+                      className="hero-avatar-img"
+                      loading="eager"
+                    />
+                  </div>
+                  <figcaption className="hero-portrait-caption">
+                    <span className="hero-portrait-title">Pranavesh Nandakumar</span>
+                    <span className="hero-portrait-meta">VIT Chennai · Creator of Sikkanam, Panam Dekho, ValarchiX &amp; Marakadhey</span>
+                  </figcaption>
+                </figure>
+              </Project3DCard>
             </div>
           </motion.div>
         </motion.div>

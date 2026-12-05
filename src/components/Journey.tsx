@@ -1,49 +1,49 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Train, Navigation, CheckCircle2, Zap } from 'lucide-react'
+import { Milestone, Calendar, CheckCircle2, Zap } from 'lucide-react'
 
-const stationRoute = [
+const milestones = [
   {
-    station: 'Station 01 • Shree Niketan Junction',
+    title: '01 · Shree Niketan Patasala & VIT Chennai',
     year: '2023',
-    status: 'Departed',
-    accent: '#06b6d4',
-    text: 'Completed HSC at Shree Niketan Patasala (90.2%) and boarded BTech ECE at VIT Chennai.',
+    status: 'Completed',
+    accent: '#1D4ED8',
+    text: 'Completed HSC at Shree Niketan Patasala (90.2%) and began B.Tech in Electronics and Communication Engineering at VIT Chennai.',
   },
   {
-    station: 'Station 02 • Sikkanam Travel Express',
+    title: '02 · Sikkanam Launch',
     year: '2025',
-    status: 'On Track',
-    accent: '#ea580c',
-    text: 'Built and shipped Sikkanam, a privacy-first TN travel PWA with custom OSRM mapping engine and IRCTC/TNSTC fare pipelines.',
+    status: 'Shipped',
+    accent: '#EA580C',
+    text: 'Built and shipped Sikkanam, a privacy-first Tamil Nadu travel PWA with a custom OSRM mapping engine and IRCTC/TNSTC fare pipelines.',
   },
   {
-    station: 'Station 03 • Marakadhey & ValarchiX Platform',
+    title: '03 · Marakadhey & ValarchiX',
     year: '2026',
-    status: 'On Track',
-    accent: '#a855f7',
-    text: 'Published Marakadhey browser extension on Chrome Web Store and Microsoft Edge Add-ons, and shipped ValarchiX personal finance platform featuring Valarchi Vaathi AI tutor.',
+    status: 'Shipped',
+    accent: '#7C3AED',
+    text: 'Published Marakadhey across Chrome Web Store, Edge Add-ons, and Android, and shipped ValarchiX personal finance platform featuring the Valarchi Vaathi AI tutor.',
   },
   {
-    station: 'Station 04 • Panam Dekho Wealth Terminal',
+    title: '04 · Panam Dekho',
     year: '2026',
-    status: 'On Track',
-    accent: '#ffe600',
-    text: 'Architected and launched Panam Dekho, a real-time Neo-Brutalist personal finance and portfolio tracking platform with Convex cloud backend and IST market engine.',
+    status: 'Shipped',
+    accent: '#B45309',
+    text: 'Architected and launched Panam Dekho, a real-time personal finance and portfolio tracking platform with Convex cloud backend and IST market engine.',
   },
   {
-    station: 'Station 05 • Danfoss Industry Depot',
+    title: '05 · Danfoss Industries Internship',
     year: '2026',
-    status: 'Completed Stop',
-    accent: '#10b981',
+    status: 'Completed',
+    accent: '#047857',
     text: 'Completed Student Internship at Danfoss Industries Pvt Ltd, engineering Power Apps timesheet automation and Power BI analytics.',
   },
   {
-    station: 'Station 06 • VIT Chennai Terminus',
-    year: '2027 Express Arrival',
-    status: 'On Track',
-    accent: '#f59e0b',
-    text: 'Applying systems thinking and full-stack architecture to build high-performance products.',
+    title: '06 · B.Tech ECE Graduation',
+    year: '2027',
+    status: 'In Progress',
+    accent: '#D97706',
+    text: 'Applying systems thinking and full-stack architecture to build high-performance web products and open-source developer tools.',
   },
 ]
 
@@ -61,30 +61,29 @@ export default function Journey() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
         >
-          <p className="section-label">Station Route & Timetable</p>
+          <p className="section-label">Timeline</p>
           <h2 className="section-title">Engineering Journey</h2>
           <p className="section-subtitle">
-            Express stops across education, product launches, and industry experience.
+            Key milestones across education, product launches, and industry experience.
           </p>
         </motion.div>
 
         <div className="railway-timetable">
-          {stationRoute.map((item, i) => (
+          {milestones.map((item, i) => (
             <motion.div
-              key={item.station}
+              key={item.title}
               className="railway-station-card"
               initial={{ opacity: 0, x: -30 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 + i * 0.12, ease: [0.16, 1, 0.3, 1] as const }}
-              style={{ borderColor: `${item.accent}35` }}
+              transition={{ duration: 0.6, delay: 0.12 + i * 0.08, ease: [0.16, 1, 0.3, 1] as const }}
             >
               <div className="railway-station-header">
-                <div className="station-badge" style={{ backgroundColor: `${item.accent}20`, color: item.accent }}>
-                  <Train size={16} />
-                  <span>{item.station}</span>
+                <div className="station-badge" style={{ backgroundColor: `${item.accent}14`, color: item.accent }}>
+                  <Milestone size={15} />
+                  <span>{item.title}</span>
                 </div>
                 <div className="station-year-badge">
-                  <Navigation size={12} />
+                  <Calendar size={12} />
                   <span>{item.year}</span>
                 </div>
               </div>
@@ -93,7 +92,7 @@ export default function Journey() {
 
               <div className="station-footer">
                 <span className="station-status-pill" style={{ color: item.accent }}>
-                  {i === stationRoute.length - 1 ? <Zap size={12} /> : <CheckCircle2 size={12} />}
+                  {i === milestones.length - 1 ? <Zap size={12} /> : <CheckCircle2 size={12} />}
                   {item.status}
                 </span>
               </div>

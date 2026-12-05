@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Mail, FileText } from 'lucide-react'
+import { SiX, SiNpm } from 'react-icons/si'
 
 const LinkedInIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -55,6 +56,14 @@ export default function Contact({ onOpenResume }: ContactProps) {
                 <a href="https://www.linkedin.com/in/pranaveshn" className="contact-link" target="_blank" rel="noopener noreferrer" id="contact-linkedin">
                   <LinkedInIcon />
                   <span>LinkedIn Profile</span>
+                </a>
+                <a href="https://x.com/aiguypranavesh" className="contact-link" target="_blank" rel="noopener noreferrer" id="contact-x">
+                  <SiX size={15} />
+                  <span>X (@aiguypranavesh)</span>
+                </a>
+                <a href="https://www.npmjs.com/~shadow_boii" className="contact-link" target="_blank" rel="noopener noreferrer" id="contact-npm">
+                  <SiNpm size={16} />
+                  <span>npm (~shadow_boii)</span>
                 </a>
               </div>
 

@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FileText, Train } from 'lucide-react'
+import { FileText } from 'lucide-react'
 
 const navLinks = [
   { label: 'About', href: '#about' },
-  { label: 'Platforms & Work', href: '#projects' },
+  { label: 'Platforms', href: '#projects' },
+  { label: 'Launches', href: '#launches' },
+  { label: 'Open Source', href: '#open-source' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Station Timetable', href: '#journey' },
+  { label: 'Journey', href: '#journey' },
 ]
 
 interface NavbarProps {
@@ -35,14 +37,13 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
     >
       <div className="navbar-inner">
         <a href="#" className="navbar-logo">
-          <div className="navbar-logo-icon">
-            <Train size={18} />
+          <div className="navbar-logo-icon" aria-hidden="true">
+            P
           </div>
           <div className="navbar-logo-text">
-            <span>Pranavesh Express</span>
+            <span>Pranavesh N</span>
             <span className="navbar-signal-badge">
-              <span className="signal-dot green" />
-              Signal Clear
+              Full-Stack &amp; AI
             </span>
           </div>
         </a>
@@ -55,7 +56,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
             <FileText size={14} />
             <span>Resume</span>
           </button>
-          <a href="#contact" className="navbar-cta">Dispatch Desk</a>
+          <a href="#contact" className="navbar-cta">Contact</a>
         </div>
 
         <button
@@ -93,7 +94,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
               <FileText size={18} />
               <span>View Resume (PDF)</span>
             </button>
-            <a href="#contact" onClick={handleNavClick}>Dispatch Desk</a>
+            <a href="#contact" onClick={handleNavClick}>Contact</a>
           </motion.div>
         )}
       </AnimatePresence>

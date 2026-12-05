@@ -1,12 +1,12 @@
 import { useState, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { ExternalLink, Rocket, CheckCircle2, Train, Download, Smartphone, Monitor } from 'lucide-react'
+import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { ExternalLink, Rocket, CheckCircle2, Layers, Download, Smartphone, Monitor, Store } from 'lucide-react'
 import Project3DCard from './3d/Project3DCard'
 
 const projectsData = [
   {
     id: 'valarchix',
-    platform: 'Platform 01',
+    platform: 'Product 01',
     name: 'ValarchiX',
     category: 'Inflation adjusted calculators, portfolio simulations & AI tutor',
     accent: '#10B981',
@@ -14,6 +14,7 @@ const projectsData = [
     tagline: 'A personal finance learning platform featuring portfolio strategy simulations, mutual fund analyzers, retirement calculators, inflation tools, and Valarchi Vaathi, an AI-powered interactive finance tutor.',
     liveUrl: 'https://valarchix.vercel.app',
     productHuntUrl: 'https://www.producthunt.com/products/valarchix',
+    sellWithBoostUrl: 'https://sellwithboost.com/startups/valarchix',
     metrics: [
       { label: 'AI Tutor', value: 'Valarchi Vaathi' },
       { label: 'FinHealth Score', value: 'Income, Expenses & Habits' },
@@ -29,16 +30,16 @@ const projectsData = [
   },
   {
     id: 'marakadhey',
-    platform: 'Platform 02',
+    platform: 'Product 02',
     name: 'Marakadhey-Never Miss Opportunities',
     tabLabel: 'Marakadhey',
     category: 'Never Miss your Opportunities',
     accent: '#A855F7',
     logo: '/marakadhey-logo.jpg',
     tagline: "A live browser extension on Chrome Web Store & Edge Add-ons alongside an Android mobile app with background alarms, syncing browser notifications with Multiple Calendar integration so you never miss deadlines.",
-    liveUrl: 'https://chromewebstore.google.com/detail/marakadhey/inidbaohifkncdjnondbkljhoogkhnce',
-    edgeAddonsUrl: 'https://microsoftedge.microsoft.com/addons/detail/marakadhey%E2%80%93never-miss-opp/cmndbipcnkkmeojkioajenbckapcfpla',
+    liveUrl: 'https://marakadhey.web.app',
     productHuntUrl: 'https://www.producthunt.com/products/marakadhey/marakadhey/launch-day?utm_source=my-products',
+    sellWithBoostUrl: 'https://sellwithboost.com/startups/marakadhey',
     apkUrl: '/marakadhey_mobile.apk',
     metrics: [
       { label: 'Chrome Store', value: 'Published Live' },
@@ -56,7 +57,7 @@ const projectsData = [
   },
   {
     id: 'sikkanam',
-    platform: 'Platform 03',
+    platform: 'Product 03',
     name: 'Sikkanam',
     category: 'TN Budget Travel Planner ',
     accent: '#EA580C',
@@ -64,6 +65,7 @@ const projectsData = [
     tagline: 'A privacy-first full stack travel PWA for 100 TN Cities built with React, TypeScript, and Tailwind CSS. Features a custom OSRM mapping engine with dynamic 1.25x to 1.40x traffic & terrain scaling, TNSTC/IRCTC transit fare pipelines, Google Gemini & Groq API orchestration, and Top website with 100 SEO score.',
     liveUrl: 'https://sikkanam.vercel.app',
     productHuntUrl: 'https://www.producthunt.com/products/sikkanam',
+    sellWithBoostUrl: 'https://sellwithboost.com/startups/sikkanam',
     metrics: [
       { label: 'Destinations', value: '100 TN Cities' },
       { label: 'Nearby Places', value: 'KNN ML Engine' },
@@ -79,15 +81,16 @@ const projectsData = [
   },
   {
     id: 'panampaaru',
-    platform: 'Platform 04',
+    platform: 'Product 04',
     name: 'Panam Dekho',
     tabLabel: 'Panam Dekho',
     category: 'See Your Money and Control Your Spendings',
-    accent: '#FFE600',
+    accent: '#B45309',
     logo: '/panampaaru-logo.png',
     tagline: 'A real-time Neo-Brutalist Style Personal Finance & Portfolio Tracking . Features live IST stock & mutual fund P/L valuation, database-backed caching to prevent unwanted API calls, double-entry expense ledger, and 1 click statement ingestion.',
     liveUrl: 'https://panampaaru.vercel.app',
     productHuntUrl: 'https://www.producthunt.com/products/panam-paaru?launch=panam-paaru',
+    sellWithBoostUrl: 'https://sellwithboost.com/startups/panam-dekho-see-your-money-control-your-spending',
     metrics: [
       { label: 'Trading Engine', value: '35s Live IST' },
       { label: 'Investments P/L', value: 'Stocks CP & MF NAV' },
@@ -121,7 +124,7 @@ export default function Projects() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
         >
-          <p className="section-label">Product Platforms</p>
+          <p className="section-label">Featured Work</p>
           <h2 className="section-title">What I've Built</h2>
           <p className="section-subtitle">
             Products shipped and available to use by public with 100% free
@@ -141,7 +144,7 @@ export default function Projects() {
               }}
             >
               <div className="platform-tag" style={{ color: p.accent }}>
-                <Train size={12} />
+                <Layers size={12} />
                 <span>{p.platform}</span>
               </div>
               <img src={p.logo} alt={p.tabLabel || p.name} className="playground-tab-logo" />
@@ -151,13 +154,16 @@ export default function Projects() {
         </div>
 
         {/* 3D Interactive Product Inspector Container */}
-        <motion.div
-          key={current.id}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as const }}
-        >
-          <Project3DCard accentColor={current.accent}>
+        <div style={{ perspective: '1400px' }}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, rotateX: -8, y: 20, scale: 0.98 }}
+              animate={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
+              exit={{ opacity: 0, rotateX: 8, y: -16, scale: 0.98 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }}
+            >
+              <Project3DCard accentColor={current.accent}>
             <div className="playground-card" style={{ borderColor: `${current.accent}50` }}>
               <div className="playground-card-header">
                 <div className="playground-title-group">
@@ -171,41 +177,16 @@ export default function Projects() {
                 </div>
 
                 <div className="playground-actions">
-                  {current.edgeAddonsUrl ? (
-                    <>
-                      <a
-                        href={current.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary btn-sm"
-                        id={`btn-visit-${current.id}`}
-                      >
-                        <ExternalLink size={14} />
-                        <span>Chrome Web Store (PC)</span>
-                      </a>
-                      <a
-                        href={current.edgeAddonsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-secondary btn-sm"
-                        id={`btn-edge-${current.id}`}
-                      >
-                        <ExternalLink size={14} />
-                        <span>Edge Add-ons (PC)</span>
-                      </a>
-                    </>
-                  ) : (
-                    <a
-                      href={current.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary btn-sm"
-                      id={`btn-visit-${current.id}`}
-                    >
-                      <ExternalLink size={14} />
-                      <span>Visit Product</span>
-                    </a>
-                  )}
+                  <a
+                    href={current.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-sm"
+                    id={`btn-visit-${current.id}`}
+                  >
+                    <ExternalLink size={14} />
+                    <span>Visit Product</span>
+                  </a>
 
                   {'apkUrl' in current && current.apkUrl && (
                     <a
@@ -237,6 +218,18 @@ export default function Projects() {
                       <span>Product Hunt</span>
                     </a>
                   )}
+                  {current.sellWithBoostUrl && (
+                    <a
+                      href={current.sellWithBoostUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary btn-sm"
+                      id={`btn-swb-${current.id}`}
+                    >
+                      <Store size={14} />
+                      <span>Sell With Boost</span>
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -263,9 +256,9 @@ export default function Projects() {
                     </span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <Monitor size={16} style={{ color: '#38bdf8', flexShrink: 0 }} />
+                    <Monitor size={16} style={{ color: '#1D4ED8', flexShrink: 0 }} />
                     <span>
-                      <strong style={{ color: 'var(--text-primary)' }}>💻 For PC / Laptop Users:</strong> Add the extension to your desktop browser via <strong>Chrome Web Store</strong> or <strong>Edge Add-ons</strong>.
+                      <strong style={{ color: 'var(--text-primary)' }}>💻 For PC / Web Users:</strong> Click <strong>Visit Product</strong> to access Marakadhey on desktop.
                     </span>
                   </div>
                 </div>
@@ -310,8 +303,10 @@ export default function Projects() {
                 </div>
               </div>
             </div>
-          </Project3DCard>
-        </motion.div>
+              </Project3DCard>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   )

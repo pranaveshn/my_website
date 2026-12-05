@@ -30,6 +30,9 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         <div className="resume-modal-overlay" onClick={onClose} id="resume-modal-backdrop">
           <motion.div
             className="resume-modal-container"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-modal-title"
             onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
